@@ -162,6 +162,18 @@ describe('Release Component', () => {
     expect(releaseLink).toHaveAttribute('rel', 'noopener noreferrer')
   })
 
+  it('encodes hash characters in the release tag link URL', () => {
+    const releaseWithHashTag = { ...mockReleases[0], tagName: 'v1.0#rc' }
+    render(<Release release={releaseWithHashTag} />)
+
+    const releaseLink = screen.getByText('v1.0 The First Release').closest('a')
+    expect(releaseLink).toHaveAttribute(
+      'href',
+      'https://github.com/our-org/our-awesome-project/releases/tag/v1.0%23rc'
+    )
+    expect(releaseLink?.hash).toBe('')
+  })
+
   it('renders repository name as clickable button', () => {
     render(<Release release={mockReleases[0]} />)
 

@@ -84,6 +84,14 @@ class TestReleaseModel:
         release = Release(tag_name="v1.0", repository=mock_repository)
         assert release.url == "https://github.com/test/repo/releases/tag/v1.0"
 
+    def test_url_property_encodes_tag(self, mocker):
+        """Tests the url property percent-encodes special characters in tags."""
+        mock_repository = mocker.Mock(spec=Repository)
+        mock_repository.url = "https://github.com/test/repo"
+        mock_repository._state = mocker.Mock()
+        release = Release(tag_name="v1.0#rc", repository=mock_repository)
+        assert release.url == "https://github.com/test/repo/releases/tag/v1.0%23rc"
+
     def test_from_github_with_none_value(self):
         """Test from_github when a field value is None."""
         gh_release_mock = Mock()
