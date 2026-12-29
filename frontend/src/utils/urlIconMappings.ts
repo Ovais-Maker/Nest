@@ -22,7 +22,12 @@ import {
 import { FaXTwitter, FaBluesky } from 'react-icons/fa6'
 
 export const getSocialIcon = (url: string): IconType => {
-  const hostname = new URL(url).hostname.toLowerCase()
+  let hostname: string
+  try {
+    hostname = new URL(url).hostname.toLowerCase()
+  } catch {
+    return FaGlobe
+  }
 
   if (hostname.includes('discord')) return FaDiscord
   if (hostname.includes('instagram')) return FaInstagram
