@@ -42,6 +42,7 @@ class TestReleaseQuery:
             is_draft=False,
             is_pre_release=False,
             published_at__isnull=False,
+            repository__isnull=False,
         )
         mock_queryset.order_by.assert_called_with("-published_at")
 
